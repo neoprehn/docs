@@ -204,3 +204,18 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Offen (deshalb Status `[~]`): Speicherung als `Figure`-Knoten mit durchsuchbarem Chunk und Embedding (neuer Knotentyp, braucht Mirkos Freigabe); Befehl `kg figures` mit `--dry-run`; Tabellen aus Standards (Befund aus 1.6a) damit prüfen; Kostenhochrechnung mit echten Preisen aus `llm.pricing`.
 
 - Nachtrag Speicherung (29.11.2026): `kg figures` legt je Abbildung `Figure` (Dokumentebene, nicht in `core.yaml`) und einen Chunk mit `kind: figure` an (`HAS_FIGURE`, `DESCRIBED_BY`, `PART_OF`, `CREATED_IN`); Zustand in Neo4j, erledigt = gleiche `prompt_version`. Schutz: ohne Budget kein Lauf, ohne Preise höchstens `figures.unpriced_limit` Abbildungen, Abbruch nach 5 Fehlern in Folge. Ein Tokenlimit von 1.500 schnitt Figure 1.4 ab (jetzt `figures.max_output_tokens: 3000`). Probelauf IAM-Buch: 140 Abbildungen, rund 0,54 Mio. Token ein und 0,13 Mio. aus (etwa 12 US-Cent mit Haiku). Status bleibt `[~]` bis zur Stichprobe durch Mirko.
+
+## [29.11.2026] Schritt 1.6c – Abbildungen beschreiben (abgenommen)
+
+- Was getan: Speicherung und Befehl `kg figures`. Je Abbildung ein `Figure`-Knoten (Dokumentebene, nicht in `core.yaml`) und ein Chunk mit `kind: figure` (`HAS_FIGURE`, `DESCRIBED_BY`, `PART_OF`, `CREATED_IN`). Zustand in Neo4j: erledigt heißt gleiche `prompt_version`. Schutz: ohne Budget kein Lauf, ohne Preise höchstens 20 Abbildungen, Abbruch nach 5 Fehlern in Folge. Preise in `llm.pricing` eingetragen (Haiku, Sonnet, gpt-5.5; USD).
+- Was funktioniert hat: Alle 140 Abbildungen des IAM-Buchs, keine Fehler, 0,14 USD gesamt (0,54 Mio. Token ein, 0,14 Mio. aus bei den 127 des Hauptlaufs). Stichprobe gegen die Buchseiten (Figure 1.2, 1.3, 1.5, 3.3 sowie 4.6, 8.9, 14.1, 16.21): inhaltlich in Ordnung. Suche findet Abbildungen wie normale Chunks.
+- Probleme und Lösung:
+  - Tabellen waren als flache Zellenliste erfasst, die Zuordnung Zeile zu Wert ging verloren. Prompt 0.4: Spaltenköpfe und Zeilenbezeichnungen als `elements`, je Zeile ein Satz in `relations`.
+  - Ein Tokenlimit von 1.500 schnitt Figure 1.4 ab; jetzt `figures.max_output_tokens: 5000`.
+  - Beim Neubeschreiben blieb das alte Embedding am Chunk; jetzt wird es beim Schreiben entfernt.
+  - Das „�“ in Ausgaben kam nur von eigenen Hilfsskripten ohne UTF-8 (`python -X utf8`); die Daten und die `kg`-Befehle sind in Ordnung.
+- Entscheidung (Mirko, 29.11.2026): neuer Knotentyp `Figure` freigegeben, Haiku als Standard, Prompt-Verbesserung für Tabellen.
+- Aufwand: eine Sitzung für die Speicherung, eine für Stichprobe und Prompt 0.4.
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: ob Abbildungen ausgewertet werden, Modell und Kostenobergrenze, Stichprobe gegen die Seiten prüfen (Tabellen besonders).
+- Was automatisch laufen kann: Finden, Rendern, Beschreiben, Schreiben, Embedding, Kostenhochrechnung mit `--dry-run`.
+- Offen: Massenlauf über `Bücher` und `Literatur` (vorher Batch-API und `--dry-run`); Abbildungen ohne „Figure x“-Unterschrift werden nicht gefunden, Test an anderen Büchern steht aus; ein bis zwei Prüfer-Aufrufe (gpt-5.5) für Abbildungen sind nicht umgesetzt.
