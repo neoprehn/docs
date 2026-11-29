@@ -191,7 +191,7 @@ Die Ontologie liegt versioniert in `ontology/iam.yaml`. Änderungen erfordern de
 | Zweck | Anforderung | Auswahlverfahren |
 |---|---|---|
 | Embedding | mehrsprachig DE/EN, gute Retrieval-Qualität | Kandidat `bge-m3`; Test in Schritt 1.3 mit 20 Suchanfragen |
-| Scout (Grauzone) | kleines Instruct-Modell, passt in RAM/GPU, verlässliche Klassifikation | 2–3 Kandidaten an 50 von Mirko gelabelten Chunks vergleichen (Schritt 1.6b); Kriterien: Trefferquote, Geschwindigkeit, Formattreue |
+| Scout (Grauzone) | Entscheidung 29.11.2026: Claude Haiku 5.5, Eskalation Sonnet 5.5 (statt lokalem Modell) | Vergleich in 1.6b an 48 gelabelten Chunks: `qwen3:4b` 0 verpasst/0 zu viel, 11,7 s je Chunk; `gemma3:4b` 1/0, 9,7 s; `llama3.2:3b` 3/5, 6,9 s; Haiku 1/1, 1,3 s. Lokal zu langsam für 203.000 Chunks; Haiku kostet geschätzt rund 25 US-Dollar für alle |
 
 Modelle werden per `ollama pull` geladen; Namen stehen ausschließlich in `config.yaml`.
 
@@ -255,9 +255,9 @@ Jeder Schritt endet erst, wenn das Abnahmekriterium erfüllt ist. **Status:** `[
 | [x] | 1.5 | Eigener lesender MCP-Server `kg.mcp_server` (Hybridsuche, Kontext, Cypher) mit Volltextindex, Einbindung über `.mcp.json` in Claude Code | Claude Code beantwortet eine deutsche Frage aus dem Graphen mit Seitenangabe; Schreibzugriff ist technisch ausgeschlossen |
 | [ ] | 1.6 | Ingestion und Embedding der gesamten Bibliothek | Alle Dokumente erfasst; Bericht über gescannte/fehlerhafte PDFs |
 | [~] | 1.6-OCR | OCR für Seiten ohne Textlayer (Tesseract, `ocr:` in `config.yaml`), Gütewert je Dokument | IAM-Buch: 199 von 200 Bildseiten mit Text im Graphen, Qualitätsscore je Dokument und Seite, Stichprobe gegen PDF geprüft |
-| [ ] | 1.6c | Abbildungen beschreiben (Vorschlag, Kap. 14 Nr. 6): Vision-Modell mit Kontext, Beschreibung als durchsuchbarer Chunk | Probelauf an Figur 2.1 und 3.5 des IAM-Buchs, Stichprobe durch Mirko, Kosten hochgerechnet |
+| [~] | 1.6c | Abbildungen beschreiben (Vorschlag, Kap. 14 Nr. 6): Vision-Modell mit Kontext, Beschreibung als durchsuchbarer Chunk | Probelauf an Figur 2.1 und 3.5 des IAM-Buchs, Stichprobe durch Mirko, Kosten hochgerechnet |
 | [x] | 1.6a | Ontologie v0.1 erstellen nach Kap. 7.0 (O1–O6) | Kompetenzfragen, `ontology/iam.yaml` mit Definitionen und Beispielen; Probeextraktion von 2–3 Seiten beantwortet mindestens die Hälfte der Kompetenzfragen |
-| [ ] | 1.6b | Provider-Abstraktion `src/kg/llm/` und Auswahl des lokalen Scout-Modells | Alle Adapter mit Testaufruf; Vergleich von 2–3 Scout-Kandidaten an 50 gelabelten Chunks dokumentiert |
+| [x] | 1.6b | Provider-Abstraktion `src/kg/llm/` und Auswahl des lokalen Scout-Modells | Alle Adapter mit Testaufruf; Vergleich von 2–3 Scout-Kandidaten an 50 gelabelten Chunks dokumentiert |
 | [ ] | 1.7 | Thema IAM anlegen, Scout | IAM-Chunks markiert; Stichprobe von 30 Zuordnungen durch Mirko geprüft |
 | [ ] | 1.8 | Extraktor und Prüfer, **Probelauf mit einem Kapitel** | Prüferquote und manuelle Sichtung zufriedenstellend; Ontologie ggf. auf v0.2 |
 | [ ] | 1.9 | Batch-Extraktion IAM | Alle IAM-WorkItems `done` oder `needs_human`; Kostenbericht |
@@ -340,8 +340,8 @@ literatur-kg/
 1. ~~Betriebssystem des Heimrechners sowie GPU-Typ und VRAM.~~ Geklärt in Schritt 1.0a: Windows 11 Pro, GeForce GTX 1650 mit 4 GB VRAM, siehe `docs/hardware.md`.
 2. Finales Embedding-Modell: `bge-m3` ist gesetzt. In Schritt 1.3 war die Suche mit englischen Anfragen gut (Precision@5 0,72), mit deutschen schwächer (0,42) auf dem rein englischen IAM-Buch. Endgültig entscheiden nach Schritt 1.6 mit deutschen Dokumenten (`scripts/eval_embedding.py` erneut laufen lassen).
 3. Graph Builder in Phase 1 nutzen oder erst nach Schritt 1.9.
-4. Budgetrahmen für die IAM-Extraktion.
-5. OpenAI zusätzlich nutzen (Empfehlung: für den Prüfer) oder zunächst nur Claude.
+4. ~~Budgetrahmen für die IAM-Extraktion.~~ Festgelegt am 29.11.2026: `budget.max_eur_per_run: 30` je Lauf (Einheit nach `llm.pricing`, Preise noch einzutragen).
+5. ~~OpenAI zusätzlich nutzen (Empfehlung: für den Prüfer) oder zunächst nur Claude.~~ Entschieden am 29.11.2026: Prüfer ist OpenAI `gpt-5.5` (anderer Anbieter als der Extraktor Sonnet; Test mit `llm-test` bestanden). Preise noch in `llm.pricing` einzutragen.
 6. Abbildungen auswerten (Vorschlag vom 01.11.2026, von Mirko mitgetragen, Umsetzung als Schritt 1.6c):
    - **Eingabe je Abbildung:** Seitenbild (bei Bedarf zugeschnitten), Bildunterschrift mit Figurennummer, Abschnittspfad und gedruckte Seite, Text vor und nach der Abbildung, bereits extrahierter Text aus dem Bild.
    - **Ausgabe:** strukturiert, nicht frei: Typ (Konzeptbild, Prozess, Architektur, Tabelle, Kurve, Screenshot), Thema, Aussage in 1–3 Sätzen, Elemente und Beziehungen, `confidence`, Belegzitat aus der Unterschrift.

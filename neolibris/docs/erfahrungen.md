@@ -174,3 +174,31 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: Kompetenzfragen (O1) und Begriffsliste (O2) neu; Typen und Beziehungen nur um das Neue erweitern; Grenzfälle (Control gegen Process, Risk gegen Threat, Produkt gegen Component) bewusst festlegen; Probeseiten auswählen oder bestätigen und das Ergebnis freigeben.
 - Was automatisch laufen kann: Begriffssammlung aus Inhaltsverzeichnis und Glossar, Entwurf von Typen und Regeln, Suche nach Probeseiten, Auswertung gegen die Kompetenzfragen.
 - Offen: Einarbeitung der Ergänzung 01 in `KONZEPT.md`; Ontologie-Prüfung (O7) nach der Kalibrierung 1.7.
+
+## [29.11.2026] Schritt 1.6b – Provider-Abstraktion und Scout-Modell
+
+- Was getan: `src/kg/llm/` mit Adaptern für Anthropic, OpenAI und Ollama (dünne Schicht über `httpx`, keine neuen Abhängigkeiten), einheitliche Schnittstelle `generate(prompt, schema, ...)` mit strukturierter Ausgabe, Wiederholung bei 429/5xx, Token- und Kostenerfassung. Befehl `llm-test`. Scout-Kandidaten an 48 von Mirko gelabelten Chunks verglichen (`scripts/scout_sample.py`, `scripts/scout_compare.py`, Bericht in `reports/`).
+- Was funktioniert hat: Alle drei Adapter mit Testaufruf (Haiku, Sonnet, `gpt-5.4-mini`, drei lokale Modelle), keine ungültige Ausgabe bei 48 Chunks und vier Modellen. Anthropic über Tool Use, OpenAI über JSON-Schema, Ollama über `format`.
+- Probleme und Lösung:
+  - Neuere Claude-Modelle lehnen `temperature` und erzwungenes `tool_choice` ab (HTTP 400). Der Adapter lässt `temperature` weg und fällt bei der Ablehnung auf `tool_choice: auto` zurück.
+  - Qwen3 „denkt“ standardmäßig (172 Token für eine triviale Antwort); `think: false` über `llm.local_think`.
+  - Lokal ist zu langsam: 7–12 s je Chunk bei 4 GB VRAM, für 203.000 Chunks wären das Wochen.
+- Entscheidung (Mirko, 29.11.2026): Scout ist Claude Haiku 5.5, Eskalation Sonnet 5.5, ohne lokales Modell. Begründung: Haiku 1,3 s je Chunk, geschätzt rund 12 US-Cent je 1.000 Chunks (rund 25 US-Dollar für alle; Schätzung aus der Chunk-Länge, nicht gemessen). Budget 30 je Lauf.
+- Aufwand: eine Sitzung; Vergleichsläufe unter 1 US-Cent.
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: Themenbeschreibung (`topics/<thema>.yaml`, zweisprachig oder englisch), rund 50 Chunks als ja/grenz/nein labeln (die Grauzone ist die eigentliche Arbeit), Budget je Lauf, Preise der Modelle prüfen und in `llm.pricing` eintragen.
+- Was automatisch laufen kann: Ziehen der Stichprobe, Vergleich der Kandidaten, Bericht.
+- Offen: Schwellwerte `scout.similarity_in/out` (1.7); Batch-API (50 % günstiger, asynchron) vor dem Massenlauf; Prompt-Caching erst beim Extraktor; Preise in `llm.pricing`; Preise des Prüfers (OpenAI `gpt-5.5`, entschieden 29.11.2026, als zweite Meinung von einem anderen Anbieter als der Extraktor) in `llm.pricing`.
+
+## [29.11.2026] Schritt 1.6c – Abbildungen beschreiben (Zwischenstand)
+
+- Was getan: `src/kg/figures/` findet Bildunterschriften im Textlayer, sammelt Verweise im Fließtext, rendert die Seite und lässt ein Vision-Modell eine strukturierte Beschreibung erzeugen (Typ, Thema, Aussage, Elemente, Zusammenhänge, `confidence`, Beleg). Prompt `prompts/figure.md` Version 0.3. Probelauf `scripts/figure_probe.py` schreibt nichts in den Graphen.
+- Was funktioniert hat: Figure 2.1 und 3.5 (Sonnet und Haiku) von Mirko als „brauchbar gut“ bewertet. Zweiter Lauf mit Haiku über 8 verschiedene Abbildungen: alle mit gefüllter Elementliste, durchgehend in der Sprache der Unterschrift. Geschätzt rund 0,06 US-Cent je Abbildung mit Haiku gegenüber rund 1,2 US-Cent mit Sonnet (aus gemessenen Token und Listenpreisen, Preise noch nicht in `llm.pricing`).
+- Probleme und Lösung:
+  - Sonnet ließ die Elementliste leer, Haiku mischte einen deutschen Satz unter englische Zusammenhänge. Beides Prompt-Fehler: `elements` Pflichtfeld, Sprachregel ausnahmslos (Version 0.2).
+  - Der Finder lieferte im IAM-Buch 196 statt 140 Treffer: Fließtext-Sätze, die mit „Figure x.y“ beginnen, und „(Continued)“-Seiten als eigene Abbildungen. Jetzt: Großbuchstabe nach der Nummer, Fortsetzungsseiten an die Hauptabbildung (höchstens 3), bei doppelter Nummer gewinnt die Zeile mit Punkt am Ende.
+  - Nicht erkannt werden Abbildungen ohne „Figure“-Unterschrift im Textlayer (reine Bildseiten, andere Beschriftung); eine Stichprobe darauf steht aus.
+- Entscheidung (Mirko, 29.11.2026): Haiku als Standard für Abbildungen. Sonnet hat in den zwei Proben die Zusammenhänge etwas tiefer erfasst (Wirkung der Elemente aus dem Fließtext); es bleibt als Eskalation für schwierige Fälle denkbar, ausgelöst besser über Kontext-Score oder Typ als über `confidence`, die bei beiden Modellen eng beieinander lag (0,85 gegen 0,90).
+- Aufwand: eine Sitzung; Kosten der Proben unter 5 US-Cent.
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: Modell und Kostenobergrenze für Abbildungen; ob Abbildungen überhaupt ausgewertet werden (viele Tabellen und Diagramme tragen die Kernaussage); Stichprobe prüfen.
+- Was automatisch laufen kann: Finden der Abbildungen, Rendern, Beschreiben, Qualitätsscore, Kostenhochrechnung mit `--dry-run`.
+- Offen (deshalb Status `[~]`): Speicherung als `Figure`-Knoten mit durchsuchbarem Chunk und Embedding (neuer Knotentyp, braucht Mirkos Freigabe); Befehl `kg figures` mit `--dry-run`; Tabellen aus Standards (Befund aus 1.6a) damit prüfen; Kostenhochrechnung mit echten Preisen aus `llm.pricing`.
