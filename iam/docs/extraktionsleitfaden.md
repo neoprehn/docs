@@ -18,6 +18,12 @@ vor dem Produktivlauf einmal gegen das konkrete SAP-System verifizieren (SE11/SE
   `FIELDTERMINATOR '\t'`).
 - **Spaltenüberschriften = SAP-Feldnamen** (z. B. `BNAME`, `AGR_NAME`). So sind die
   Load-Skripte unabhängig von der Extraktionsmethode (SE16-Export, Tabellen-Download, Report).
+- **Weitere Eingabeformate (automatisch erkannt):**
+  - **Anzeigenamen statt Feldnamen im Kopf** (z. B. „Dynamische Listenausgabe“ mit `Rolle | SP | Profil | Text`):
+    Der Konverter ordnet sie für `AGR_PROF` und `AGR_1251` den SAP-Feldnamen zu (`AGR_NAME`, `LANGU`, `PROFILE`,
+    `PTEXT` bzw. `AGR_NAME`, `OBJECT`, `AUTH`, `FIELD`, `LOW`, `HIGH` …). Die Spalte `MANDT` darf fehlen.
+  - **Excel (`.xlsx`)**: eine Datei je Tabelle, Tabellenname im Dateinamen (z. B. `AGR_1251 1.XLSX` wird als `AGR_1251`
+    erkannt), erste Zeile = Kopf, erstes Tabellenblatt. Liegt zusätzlich eine `.txt` gleichen Namens vor, gilt die `.txt`.
 - Dateien liegen lokal in `data/import/` und werden in Cypher als `file:///<name>.csv`
   referenziert — **keine** Windows-Absolutpfade (Linux-Container, AE-15).
 - **`dataset`**: kein CSV-Feld, sondern ein **Cypher-Parameter** je Lauf (z. B.

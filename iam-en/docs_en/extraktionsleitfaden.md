@@ -17,6 +17,13 @@ once against the specific SAP system (SE11/SE16) before a production run.
   load scripts read `FIELDTERMINATOR '\t'`).
 - **Column headers = SAP field names** (e.g., `BNAME`, `AGR_NAME`). This way the load scripts are
   independent of the extraction method (SE16 export, table download, report).
+- **Further input formats (detected automatically):**
+  - **Display names instead of field names in the header** (e.g. "Dynamic list output" with `Rolle | SP | Profil | Text`;
+    currently the German column labels are recognised): for `AGR_PROF` and `AGR_1251` the converter maps them to the
+    SAP field names (`AGR_NAME`, `LANGU`, `PROFILE`, `PTEXT` and `AGR_NAME`, `OBJECT`, `AUTH`, `FIELD`, `LOW`, `HIGH` …).
+    The `MANDT` column may be missing.
+  - **Excel (`.xlsx`)**: one file per table, table name in the file name (e.g. `AGR_1251 1.XLSX` is recognised as
+    `AGR_1251`), first row = header, first worksheet. If a `.txt` of the same name is present as well, the `.txt` wins.
 - Files live locally under `data/import/` and are referenced in Cypher as `file:///<name>.csv` —
   **no** Windows absolute paths (Linux container, AE-15).
 - **`dataset`**: not a CSV field, but a **Cypher parameter** per run (e.g., `acme-2026-12-31`).
