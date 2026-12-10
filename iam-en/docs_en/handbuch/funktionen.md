@@ -4,7 +4,9 @@ What each command in the ribbon bar does — and what the selection options mean
 
 ## Start page
 
-Entry point before the actual analysis, grouped **company → SAP client → dataset (time slice)**.
+Entry point before the actual analysis: **one box per system (company and SAP client), sorted by client number**,
+containing one card per dataset (time slice). The box title is initially the company from `T000`; the pencil icon lets
+you change it freely (empty = back to the default). The title is kept after a re-import.
 Each dataset gets exactly **one** card with its as-of date (or the dataset ID, if no as-of date is
 on record); the most recent dataset per client is marked "Current". If a dataset has **multiple
 runs** (e.g. re-evaluated with a different scope), the card shows a dropdown to pick the run
@@ -12,6 +14,21 @@ runs** (e.g. re-evaluated with a different scope), the card shows a dropdown to 
 reflect whichever run is currently selected in the dropdown. Datasets without any run yet (freshly
 imported, not evaluated) show a hint instead of the badges. **Open** jumps straight into the
 analysis (`analysis.html`) for the selected run.
+
+**Compliance.** Next to "Current", the current card has a **Compliance** button; its colour shows the result (green
+met, yellow recommendation not met, red requirement not met, grey not assessable). It opens a separate page with two
+tabs:
+
+- **Client settings:** the production client (`CCCATEGORY = P`) from `T000` against items 2.1 and 2.2 of the DSAG audit
+  guide SAP ERP 6.0: no changes to client-specific objects (`CCCORACTIV = 2`, otherwise red), no changes to repository
+  and cross-client customizing objects (`CCNOCLIIND = 3`) and protection against overwriting (`CCCOPYLOCK = X` or `L`),
+  both recommendations (otherwise yellow). All clients of the system are listed below. The system change option (SE06),
+  whether `SAP*` can log on, and the logging of `T000` cannot be checked from the extract.
+- **Release & components:** `SAP_BASIS` and `S4CORE` release, installed components (`CVERS`) and product versions
+  (`PRDVERS`), for information without assessment.
+
+The page reads the source files in the dataset's import folder. No new import is needed; without `T000` or `CVERS` a
+note is shown.
 
 **Ribbon on the home page.** Above the tabs the functions are in four groups: **1 · Data** (Import, Guided import, Guided import (scheduled)), **2 · Analysis**
 (All together — from two datasets; Compare — as soon as two datasets are selected; Cross-system), **3 · Backup** (Backup / Restore) and

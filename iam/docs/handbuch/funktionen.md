@@ -4,14 +4,32 @@ Was macht welcher Befehl in der Ribbon-Bar — und was bedeuten die Auswahlmögl
 
 ## Startseite
 
-Einstiegspunkt vor der eigentlichen Auswertung, gegliedert **Firma → Mandant → Dataset
-(Zeitscheibe)**. Je Dataset genau **eine** Karte mit Stichtag (bzw. Dataset-ID, wenn kein Stichtag
+Einstiegspunkt vor der eigentlichen Auswertung: **eine Box je System (Firma und Mandant), sortiert nach
+Mandantennummer**, darin je Dataset (Zeitscheibe) eine Karte. Als Titel der Box steht zunächst die Firma aus `T000`;
+über das Stift-Symbol lässt er sich frei ändern (leer = zurück zum Standard). Der Titel bleibt auch nach einem
+Neuimport erhalten. Je Dataset genau **eine** Karte mit Stichtag (bzw. Dataset-ID, wenn kein Stichtag
 hinterlegt ist); das jeweils neueste Dataset je Mandant trägt die Markierung „Aktuell". Hat ein
 Dataset **mehrere Läufe** (z. B. erneute Auswertung mit anderem Scope), zeigt die Karte ein
 Dropdown zur Lauf-Auswahl (Standard: neuester Lauf) — Badges **Findings**/**Regeln**/optional
 **Sleeping** sowie das Ruleset beziehen sich immer auf den gerade im Dropdown gewählten Lauf.
 Datasets ganz ohne Lauf (frischer Import, noch nicht ausgewertet) zeigen nur einen Hinweis statt
 der Badges. **Öffnen** springt direkt in die Auswertung (`analysis.html`) zum gewählten Lauf.
+
+**Compliance.** Die aktuelle Karte trägt neben „Aktuell“ den Knopf **Compliance**; seine Farbe zeigt das Ergebnis
+(grün erfüllt, gelb Empfehlung nicht erfüllt, rot Anforderung nicht erfüllt, grau nicht bewertbar). Er öffnet eine
+eigene Seite mit zwei Reitern:
+
+- **Mandanteneinstellungen:** Der Produktivmandant (`CCCATEGORY = P`) aus `T000` gegen die Punkte 2.1 und 2.2 des
+  DSAG-Prüfleitfadens SAP ERP 6.0: keine Änderungen an mandantenabhängigen Objekten (`CCCORACTIV = 2`, sonst rot),
+  keine Änderungen an Repository und mandantenübergreifendem Customizing (`CCNOCLIIND = 3`) und Schutz vor
+  Überschreiben (`CCCOPYLOCK = X` oder `L`), beides Empfehlungen (sonst gelb). Darunter stehen alle Mandanten des
+  Systems. Systemänderbarkeit (SE06), Anmeldbarkeit von `SAP*` und die Protokollierung von `T000` sind aus dem
+  Extrakt nicht prüfbar.
+- **Release & Komponenten:** `SAP_BASIS`- und `S4CORE`-Release, installierte Komponenten (`CVERS`) und
+  Produktversionen (`PRDVERS`) als Information ohne Bewertung.
+
+Die Seite liest die Quelldateien im Importordner des Datasets. Ein neuer Import ist nicht nötig; ohne `T000` bzw.
+`CVERS` steht ein Hinweis da.
 
 **Ribbon auf der Startseite.** Über den Reitern stehen die Funktionen in vier Gruppen: **1 · Daten** (Import, Geführter Import, Geführter Import (zeitgesteuert)),
 **2 · Auswertung** (Alle gemeinsam — ab zwei Datasets; Vergleichen — sobald zwei Datasets gewählt sind; Systemübergreifend),
