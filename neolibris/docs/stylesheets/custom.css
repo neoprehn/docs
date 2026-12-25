@@ -1,0 +1,5 @@
+/* Wie in der IAM-Doku: Das Read-the-Docs-Theme begrenzt den Lesebereich standardmäßig auf etwa 800 px;
+   breiter lesbar auf großen Bildschirmen. */
+.wy-nav-content {
+  max-width: 1400px;
+}

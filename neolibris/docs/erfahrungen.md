@@ -253,3 +253,12 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was automatisch laufen kann: Extraktion, Regelprüfung, Prüfer mit Nacharbeit, Kostenhochrechnung, Protokoll und Sichtungsblatt, Rücknahme.
 - Offen: Im Probelauf entstand nur eine `MITIGATES`-Beziehung; an einem Kapitel mit Risiken und Kontrollen prüfen, bevor der Massenlauf startet. Entitäten werden bisher nur bei gleichem Typ und Namen zusammengeführt. Der Umgang mit `needs_human` im Massenlauf ist festzulegen.
 - Nachtrag (10.12.2026), zweites Kapitel (15, Privileged Access Management): Mit Prompt 0.2 trugen bei 22 von 31 beanstandeten Beziehungen die Zitate die Aussage nicht, vor allem bei Listen (Prozessname im Einleitungssatz, Schritt darunter). Prompt 0.3 verlangt, dass das Zitat beide Enden zeigt, notfalls mit „…“. Vergleich desselben Kapitels: Beziehungen 27 auf 42, Aussagen in Ordnung 83 % auf 91 %, `needs_human` 2 auf 0. Offen bleibt, dass dasselbe Risiko unter mehreren Namen angelegt wird.
+
+## [25.12.2026] Ontologie v0.3 – Kern themenneutral (Nachtrag zu 1.8)
+
+- Was getan: Mirko fiel auf, dass der Kern zu stark auf IAM ausgerichtet war. Aufgeteilt in `core.yaml` (8 Typen, 13 Beziehungen), `security.yaml` (Control, Risk, Threat, 6 Beziehungen, Extraktor-Hinweise zu Control) und `iam.yaml` (`extends: security`). Der Loader kennt jetzt `type_additions` (Beispiele für Typen früherer Module) und `extraction_notes` (Hinweise im Prompt). Prompts `extract.md` 0.4 und `review.md` 0.3 ohne IAM-Beispiele.
+- Was funktioniert hat: Die Aufteilung ist verlustfrei (Typen, Richtungen, Beispiele gegen v0.2 geprüft), ein Test stellt sicher, dass der Kern allein weder Control noch Threat noch Risk nennt. Der Graph und seine Labels blieben unverändert.
+- Probleme und Lösung: `RESPONSIBLE_FOR` zeigte im Kern auf Control; im Kern nur noch auf Process, das Sicherheitsmodul überschreibt es. Die Control-Regeln standen im Extraktor-Prompt; sie wanderten in `extraction_notes` des Sicherheitsmoduls.
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: ob das Thema Schutz und Risiko behandelt (dann `extends: security`) oder nicht (dann `extends: core`); die eigenen Typen und Beziehungen.
+- Was automatisch laufen kann: Laden der Modulkette, Prompt-Erzeugung, Prüfung der Richtungen.
+- Offen: Der Prompt-Wechsel verändert den Text der Extraktion leicht; vor dem Massenlauf (1.9) an einem Kapitel gegen die alten Läufe prüfen.

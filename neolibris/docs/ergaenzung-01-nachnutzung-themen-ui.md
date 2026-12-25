@@ -66,6 +66,8 @@ Themen sind gleichberechtigte Module. IAM ist Thema Nr. 1 und dient als Muster. 
 
 Beim Einarbeiten: Die IAM-Ontologie aus KONZEPT.md Kap. 7 wird in `core.yaml` und `iam.yaml` aufgeteilt.
 
+*Nachtrag 25.12.2026 (Ontologie v0.3):* Der Kern enthält nur noch themenneutrale Typen (ohne `Control`, `Risk`, `Threat`). Diese liegen im Sicherheitsmodul `security.yaml`, das ein Thema über `extends` einbindet oder weglässt. Siehe `ontology/v0.3-aufteilung.md` und das Runbook.
+
 ### 3. Lebenszyklus eines Themas
 
 `angelegt → kalibriert → in Extraktion → stabil → gepflegt`

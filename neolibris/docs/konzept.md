@@ -165,7 +165,19 @@ Eine Ontologie ist hier schlicht die Festlegung: **Welche Arten von Dingen gibt 
 3. Grauzone → LLM-Bestätigung; bleibt Unsicherheit → `needs_human`.
 4. Kanonische Namen auf Englisch, Aliase in beiden Sprachen.
 
-Die Ontologie liegt versioniert in `ontology/iam.yaml`. Änderungen erfordern deine Freigabe.
+### 7.2 Aufbau in drei Ebenen (v0.3, 25.12.2026)
+
+Der Startentwurf oben ist auf IAM zugeschnitten. Damit das Konzept für andere Fachgebiete taugt (z. B. Kinder- und Jugendpsychotherapie), ist die Ontologie seit v0.3 in drei Ebenen geteilt, die über `extends` verkettet werden:
+
+| Ebene | Datei | Inhalt |
+|---|---|---|
+| Kern (themenneutral) | `ontology/core.yaml` | `Concept`, `Principle`, `Process`, `ProcessStep`, `Actor`, `Requirement`, `Standard`, `StandardClause`; 13 Beziehungen (u. a. `IS_A`, `HAS_STEP`, `INVOLVES`, `STATED_IN`, `MAPS_TO`, `CONTRADICTS`) |
+| Sicherheit und Compliance (optional) | `ontology/security.yaml` | `Control`, `Risk`, `Threat`; `MITIGATES`, `THREATENS`, `COUNTERS`, `SATISFIES`, `INCLUDES_CONTROL`, `ENFORCES`; Hinweise für den Extraktor zu Control |
+| Thema | `ontology/iam.yaml` | `AccessModel`, `Component`, `Capability`, `MaturityModel`, `Challenge`; 6 Beziehungen; IAM-Beispiele für Kerntypen |
+
+Für IAM gilt die Kette `core` → `security` → `iam` (16 Typen, 25 Beziehungen, inhaltlich wie v0.2). Ein Thema ohne Schutz- und Risikodenken erbt nur von `core`. Themenspezifische Regeln für den Extraktor stehen als `extraction_notes` im Modul, Beispiele für Kerntypen als `type_additions`; die Prompts sind themenneutral. Details: `ontology/v0.3-aufteilung.md`.
+
+Die Ontologie liegt versioniert unter `ontology/` (Module `core.yaml`, `security.yaml`, `iam.yaml`). Änderungen erfordern deine Freigabe.
 
 ## 8. Pipeline und Agenten
 
