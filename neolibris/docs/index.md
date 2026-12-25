@@ -1,8 +1,29 @@
-# Neolibris
+# Neolibris – Literatur-Wissensgraph
 
-Lokaler Wissensgraph über die Fachbibliothek (PDF, DE/EN). Pilotthema: Identity & Access Management (IAM).
+Lokaler Wissensgraph über die Fachbibliothek (PDF, Word, PowerPoint; Deutsch und Englisch). Pilotthema: Identity & Access Management (IAM). Jede Aussage im Graphen trägt Quelle, Seite und ein wörtliches Zitat.
 
-- [Konzept](konzept.md): Bauplan mit den Phase-1-Schritten und Abnahmekriterien
-- [Ergänzung 01](ergaenzung-01-nachnutzung-themen-ui.md): Nachnutzung in Folgeprojekten, Themen, Steuer-UI
-- [Erfahrungsprotokoll](erfahrungen.md): Was je Schritt funktioniert hat und was nicht
-- [Hardware](hardware.md), [Graph Builder](graph-builder.md), [MCP-Vergleich](mcp-vergleich.md)
+```{toctree}
+:maxdepth: 2
+:caption: Konzept
+
+konzept
+ergaenzung-01-nachnutzung-themen-ui
+ergaenzung-02-mehrere-rechner
+```
+
+```{toctree}
+:maxdepth: 2
+:caption: Betrieb
+
+runbook-weiterer-rechner-und-thema
+hardware
+graph-builder
+```
+
+```{toctree}
+:maxdepth: 2
+:caption: Entwicklungsverlauf
+
+erfahrungen
+mcp-vergleich
+```
