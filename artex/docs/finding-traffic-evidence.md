@@ -1,7 +1,8 @@
 # Mehrfache Verkehrsnachweise zu Schwachstellen
 
-!!! note "Übersetzung"
-    Diese Seite ist eine deutsche Übersetzung von `docs/finding-traffic-evidence-en.md` (Commit-Stand `5d6232b4e99d7083b82fd9d5c300bb9dd0f43819`, 2026-10-07) aus dem Repository neo-artex, einem Fork von [jiwoochris/artex-global](https://github.com/jiwoochris/artex-global). Maßgeblich ist das englische Original. Befehle, Code, Dateinamen, API-Pfade und Bezeichner sind im Original belassen.
+:::{note}
+**Übersetzung.** Diese Seite ist eine deutsche Übersetzung von `docs/finding-traffic-evidence-en.md` (Commit-Stand `5d6232b4e99d7083b82fd9d5c300bb9dd0f43819`, 2026-10-07) aus dem Repository neo-artex, einem Fork von [jiwoochris/artex-global](https://github.com/jiwoochris/artex-global). Maßgeblich ist das englische Original. Befehle, Code, Dateinamen, API-Pfade und Bezeichner sind im Original belassen.
+:::
 
 > Dieses Dokument ist eine englische Übersetzung des ursprünglichen (vorgelagerten) ARTEX-Designdokuments. Es hält für Mitwirkende und Maintainer den Entwurf der Funktion fest, die Schwachstellen mit Verkehrsnachweisen verknüpft. Das (chinesische) Original ist erhalten in
 > [`finding-traffic-evidence-zh.md`](https://github.com/jiwoochris/artex-global/blob/main/docs/finding-traffic-evidence-zh.md).

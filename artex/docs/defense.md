@@ -1,7 +1,8 @@
 # Abwehr und Erkennung autonomer KI-Angriffe
 
-!!! note "Übersetzung"
-    Diese Seite ist eine deutsche Übersetzung von `docs/defense-en.md` (Commit-Stand `3194fee2bb98165eae369ddde52b4d59cc13731a`, 2026-10-14) aus dem Repository neo-artex, einem Fork von [jiwoochris/artex-global](https://github.com/jiwoochris/artex-global). Maßgeblich ist das englische Original. Befehle, Code, Regeln, Dateinamen, Log-Ausgaben und Indikatoren sind im Original belassen.
+:::{note}
+**Übersetzung.** Diese Seite ist eine deutsche Übersetzung von `docs/defense-en.md` (Commit-Stand `3194fee2bb98165eae369ddde52b4d59cc13731a`, 2026-10-14) aus dem Repository neo-artex, einem Fork von [jiwoochris/artex-global](https://github.com/jiwoochris/artex-global). Maßgeblich ist das englische Original. Befehle, Code, Regeln, Dateinamen, Log-Ausgaben und Indikatoren sind im Original belassen.
+:::
 
 > Dieses Dokument hilft **Verteidigern**, zu verstehen, wie ein **autonomer KI-Penetrationstest-Agent** wie ARTEX arbeitet, damit Sie die Fähigkeit aufbauen können, solche Angriffe zu **erkennen und zu blockieren**. Es ist keine Anleitung zur Durchführung von Angriffen. Nutzen Sie alles hier Beschriebene nur, um Systeme zu schützen, die Ihnen gehören oder für die Sie eine ausdrückliche schriftliche Genehmigung zum Testen haben. Das Ausspähen oder Angreifen fremder Informations- und Kommunikationsnetze ohne Genehmigung ist selbst eine Straftat (siehe den [Sicherheits- und Missbrauchshinweis in der obersten README](https://github.com/jiwoochris/artex-global/blob/main/README.md)).
 >

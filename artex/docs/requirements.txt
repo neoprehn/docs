@@ -1,0 +1,5 @@
+# Doku-Toolchain (gepinnt). Wird von Read the Docs installiert.
+sphinx==8.1.3
+myst-parser==4.0.1
+sphinx-rtd-theme==3.0.2
+sphinx-copybutton==0.5.2
