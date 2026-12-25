@@ -271,3 +271,11 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: die unsicheren Paare; ob Stufen und Unterbegriffe getrennt bleiben (Voreinstellung: ja).
 - Was automatisch laufen kann: Kandidatenbildung, Zahlenregel, Modellurteil, Schreiben und Rücknahme.
 - Offen: Lesen über `SAME_AS` (Suche und MCP-Server fassen verknüpfte Entitäten noch nicht zusammen); Fundstellen mehrerer Entitäten sollen in einer Antwort erscheinen.
+
+## [25.12.2026] Prompt-Vergleich nach Ontologie v0.3 (Kapitel 15, Schritt 1.9 Vorbereitung)
+
+- Was getan: Kapitel 15 des IAM-Buchs (23 Chunks) mit den neuen Prompts (extract 0.4, review 0.3) und der aufgeteilten Ontologie neu extrahiert, gegen den abgenommenen Lauf mit Prompt 0.3 und Ontologie v0.2. Vier Läufe, zusammen rund 3,3 USD; die alten Läufe wurden vorher mit `--undo` zurückgenommen.
+- Ergebnis (Kapitel 15): Alt (0.3, alles geprüft): 120 Entitäten, 42 Beziehungen, 91 % der Aussagen in Ordnung, 0 `needs_human`. Neu (0.4, alles geprüft): 106 Entitäten, 33 Beziehungen, 88 % in Ordnung, 2 `needs_human`. Mit 20 % Prüfstichprobe lieferte 0.4 zweimal 90 bis 95 Entitäten und 28 bis 30 Beziehungen (Streuung klein); der alte Prompt 0.3 auf der neuen Ontologie 107 und 36.
+- Deutung: Die Aufteilung kostet etwas Ausbeute (rund 12 % Entitäten, 21 % Beziehungen), die Qualität liegt innerhalb der Streuung. Ursachen vermutlich je etwa zur Hälfte der gekürzte Prompt und der Ontologietext (die Kernbeispiele stammten teils aus der Psychotherapie und passten nicht zu IAM; Entscheidung Mirko 25.12.2026: Ausbeute hinnehmen, Kernbeispiele durch fachneutrale ersetzt, nicht erneut gemessen). Die Abnahme des Schritts 1.8 gilt weiter, der Wert ist aber nicht besser als zuvor.
+- Lehre: Jede Änderung an Prompt oder Ontologietext verändert die Ausbeute messbar; vor dem Massenlauf an einem Kapitel mit voller Prüfung vergleichen (`--review-all`), und der Vergleich ist nur mit gleicher Prüfquote aussagekräftig (20 % Stichprobe erzeugt weniger Neuextraktionen).
+- Was automatisch laufen kann: der Vergleich (Rücknahme, Neulauf, Zählung). Was ein Nutzer entscheidet: ob die geringere Ausbeute hinnehmbar ist.
