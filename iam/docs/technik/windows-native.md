@@ -127,7 +127,7 @@ die bereits installierte Anwendung läuft bis dahin weiter. Er entfernt nichts v
 
 6. Jeder erfolgreiche Update-Kontakt des Rechners setzt dessen Lizenz auf 180 Tage zurück — der Anwender muss nichts tun.
    Urlaub oder ein ausgeschalteter Rechner sind unkritisch.
-7. KARMA Admin warnt **10 Tage vor Ablauf des GitHub-Tokens**; dann ein neues Token anlegen (Abschnitt unten, auch unter **Hilfe**).
+7. KARMA Admin warnt **10 Tage vor Ablauf des GitHub-Tokens**; dann das Token **vor dem Ablauf regenerieren** (Abschnitt unten, auch unter **Hilfe**) — nicht löschen.
 
 **Bei Bedarf**
 
@@ -211,7 +211,11 @@ KARMA Admin braucht ein GitHub-Token: *fine-grained*, nur für diese beiden Repo
 **Administration: Read and write** (Deploy-Keys verwalten) und **Contents: Read-only** (Statusmeldungen lesen). GitHub kennt für Deploy-Keys keine kleinere Berechtigung; sie umfasst auch Repository-Einstellungen und
 Mitarbeiter — deshalb nur für diese beiden Repositories und mit kurzer Laufzeit (empfohlen: 90 Tage).
 
-**Token anlegen oder erneuern — Schritt für Schritt** (derselbe Text steht in KARMA Admin unter **Hilfe**):
+**Vorhandenes Token nie löschen.** GitHub löscht dabei auch alle Deploy-Keys, die mit diesem Token angelegt wurden — die betroffenen Drittrechner verlieren den Zugriff. **Regenerieren** behält die Keys.
+
+**Token erneuern:** unter *Fine-grained tokens* das vorhandene Token öffnen → *Regenerate token* → Laufzeit wählen → den neuen Wert kopieren und wie in Schritt 7 eintragen. Repositories und Berechtigungen bleiben erhalten.
+
+**Token erstmals anlegen — Schritt für Schritt** (derselbe Text steht in KARMA Admin unter **Hilfe**):
 
 1. Bei GitHub anmelden (Konto mit Administratorrechten auf dem Repository).
 2. Profilbild → *Settings* → ganz unten *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → *Generate new token*.
@@ -220,12 +224,11 @@ Mitarbeiter — deshalb nur für diese beiden Repositories und mit kurzer Laufze
 5. *Permissions → Repository permissions → Administration*: **Read and write** und *Contents*: **Read-only**. Alle anderen Berechtigungen bleiben auf *No access*.
 6. *Generate token*. Das Token beginnt mit `github_pat_` und wird nur **einmal** angezeigt — kopieren.
 7. In KARMA Admin **GitHub-Token …** klicken, das Token einfügen, OK.
-8. Das alte Token bei GitHub löschen (falls nicht ohnehin abgelaufen).
 
 ![KARMA Admin: Hilfe mit der Anleitung zum Token](../_static/zugriff/admin-02-hilfe.png)
 
 **Ablauf des Tokens.** Die Anwendung liest das Ablaufdatum bei jedem GitHub-Aufruf und zeigt **10 Tage vorher** (und danach) eine rote
-Leiste und eine Meldung beim Start. Ein abgelaufenes Token betrifft nur KARMA Admin — die Drittrechner arbeiten unverändert weiter.
+Leiste und eine Meldung beim Start. Mit einem abgelaufenen Token lässt sich nichts mehr verwalten. Was GitHub beim bloßen Ablauf mit den Deploy-Keys macht, ist nicht dokumentiert — deshalb **vor** dem Ablauf regenerieren.
 Notfalls lässt sich ein Schlüssel auch ohne Token direkt bei GitHub entfernen (*Repository → Settings → Deploy keys → Delete*).
 **Aufbewahrung.** Das Token wird mit der Windows-Benutzerverschlüsselung im eigenen Profil abgelegt (nie im Repo, nie in der `.exe`).
 Wer die Admin-Anwendung weitergibt, gibt damit **kein** Token weiter — jeder Nutzer trägt sein eigenes ein.
