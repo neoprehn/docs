@@ -37,7 +37,7 @@ Voraussetzungen: Docker Desktop, Git, Python ab 3.11, möglichst 16 GB RAM oder 
     docker exec neolibris-ollama ollama pull bge-m3
     .venv\Scripts\python.exe -m kg.cli init
     ```
-    `docker-compose.yml` verlangt für Ollama derzeit eine NVIDIA-Grafikkarte (`gpus: all`). Ohne sie muss die Zeile entfallen; das Embedding läuft dann auf der CPU und ist deutlich langsamer.
+    Ollama läuft standardmäßig auf der CPU (deutlich langsamer beim Embedding). Mit NVIDIA-Grafikkarte in `.env` die Zeile `COMPOSE_FILE=docker-compose.yml;docker-compose.gpu.yml` eintragen (Vorlage in `.env.example`), dann startet Ollama mit GPU.
 5. **Funktionstest:** `.venv\Scripts\python.exe -m kg.cli llm-test --agent scout` (prüft Schlüssel, Modell und strukturierte Ausgabe mit wenigen Token).
 6. **Optional Tesseract** und `.tessdata/` (Sprachen `deu`, `eng`, `osd`), wenn gescannte Seiten gelesen werden sollen (OCR).
 
@@ -88,7 +88,7 @@ Die Schritte entsprechen Phase 1 des Konzepts. Je Schritt steht, wer entscheidet
 
 Der Code ist themenneutral; Thema, Ontologie-Modul, Abgrenzung und Beispiele stehen in Dateien. Offen oder zu beachten:
 
-- **Standardthema:** Die Befehle `scout`, `extract` und `resolve` haben `--topic iam` als Voreinstellung. Für ein anderes Thema immer `--topic <id>` angeben oder die Voreinstellung in `src/kg/cli.py` ändern.
+- **Thema angeben:** `scout`, `extract` und `resolve` verlangen `--topic <id>` (keine Voreinstellung mehr), damit ein Lauf nie versehentlich auf dem falschen Thema startet.
 - **Kern und Sicherheitsmodul:** Seit v0.3 enthält der Kern nur Typen, die in jedem Fachgebiet vorkommen. Control, Risk und Threat liegen im Sicherheitsmodul; ein Thema wie KJP erbt von `core` und bekommt sie nicht angeboten. Braucht das Thema ähnliche Begriffe (etwa Risikofaktoren), legt es dafür eigene Typen an. Ändert das Thema den Kern, ist das eine Ontologie-Änderung und braucht Freigabe.
 - **Prompts:** `prompts/extract.md` und `prompts/review.md` sind themenneutral (ab Version 0.4 und 0.3). Themenspezifische Regeln gehören in `extraction_notes` des Moduls, nicht in den Prompt.
 - **Sprache:** Hauptnamen der Entitäten sind englisch, deutsche Bezeichnungen stehen in `aliases_de`. Bei deutschsprachiger Literatur ist die Gegenrichtung zu bedenken: Die Quellen sind dann deutsch, die Hauptnamen aber englisch; ob das gewünscht ist, ist eine Entscheidung der Fachperson (Regel in `ontology/core.yaml`, Abschnitt `naming`).
