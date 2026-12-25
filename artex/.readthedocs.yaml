@@ -1,0 +1,16 @@
+# Read-the-Docs-Konfiguration fuer die ARTEX-Abwehrdoku (Seite aus neo-artex/rtd/).
+# Die Action .github/workflows/docs-mirror.yml kopiert rtd/ nach neoprehn/docs/artex/. RTD baut aus
+# dem Wurzelordner von neoprehn/docs, deshalb sind die Pfade hier relativ dazu (artex/...).
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.12"
+
+mkdocs:
+  configuration: artex/mkdocs.yml
+
+python:
+  install:
+    - requirements: artex/requirements.txt
