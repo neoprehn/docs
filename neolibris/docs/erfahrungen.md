@@ -262,3 +262,12 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: ob das Thema Schutz und Risiko behandelt (dann `extends: security`) oder nicht (dann `extends: core`); die eigenen Typen und Beziehungen.
 - Was automatisch laufen kann: Laden der Modulkette, Prompt-Erzeugung, Prüfung der Richtungen.
 - Offen: Der Prompt-Wechsel verändert den Text der Extraktion leicht; vor dem Massenlauf (1.9) an einem Kapitel gegen die alten Läufe prüfen.
+
+## [25.12.2026] Schritt 1.9 (Teil) – Entitäten zusammenführen mit SAME_AS
+
+- Was getan: `kg resolve` (Kandidaten per Namensähnlichkeit), `kg resolve-judge` (Modellurteil gegen die Urteile der Fachperson) und `kg resolve-apply` (schreibt `SAME_AS`). Eine Regel ohne Modell stuft Namen mit verschiedenen Zahlen als verschieden ein. Das Modell urteilt `same`, `different` oder `unsure`; nur `same` wird geschrieben, `unsure` landet im Bericht zur Entscheidung. Nichts wird verschmolzen oder gelöscht, `SAME_AS` ist rücknehmbar.
+- Was funktioniert hat: Bei 18 gewerteten Paaren stimmte das Modell in 10 überein, ohne eine falsche Zusammenführung (6 verpasst, 2 unsicher). Der Lauf über alle 24 Paare kostete 0,06 USD: 9 gleich, 11 verschieden, 4 unsicher.
+- Probleme und Lösung: Die Urteile der Fachperson waren nicht verlässlich (alle 24 Paare als gleich angekreuzt, auch Stufen wie Level 1 und Level 2, mit denen sie nichts anfangen konnte). Der Prompt wurde deshalb nicht an diesen Kreuzen ausgerichtet, sondern bewusst vorsichtig gehalten. Ein leerer Wert bei `--undo` startete versehentlich einen normalen Lauf; seitdem ist er ein Fehler.
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: die unsicheren Paare; ob Stufen und Unterbegriffe getrennt bleiben (Voreinstellung: ja).
+- Was automatisch laufen kann: Kandidatenbildung, Zahlenregel, Modellurteil, Schreiben und Rücknahme.
+- Offen: Lesen über `SAME_AS` (Suche und MCP-Server fassen verknüpfte Entitäten noch nicht zusammen); Fundstellen mehrerer Entitäten sollen in einer Antwort erscheinen.
