@@ -39,7 +39,7 @@ Die erste Zeile des Rückgabewerts bleibt `finding recorded: <exploration node I
 - Die `finding_id` von `update_finding_report` **verwendet weiterhin die ID des Explorationsknotens.** Tragen Sie in das neu hinzugefügte `evidence_version` die Version ein, die Sie tatsächlich gelesen haben. Ändern sich die Nachweise, während der Bericht erzeugt wird, wird ein Schreibvorgang mit der alten Version abgelehnt, sodass Sie erneut lesen und neu erzeugen müssen.
 - Wird bei einem alten Berichtsaufruf keine Version übergeben, gilt das nicht als Überschreiben vorhandener Verkehrsnachweise. Ändern sich eine Verknüpfung, eine Beschreibung, eine Rolle oder die Reihenfolge, wird der vorhandene Bericht als aktualisierungsbedürftig markiert.
 
-Bei eingeschalteter automatischer Verknüpfung können `add_hint` / `add_task_hint` `traffic_refs` an einem einzelnen Hinweis oder an jedem Element eines Stapels `hints` speichern. Wenn der Planner stellvertretend berichtet, kann er `evidence_hint_id` übergeben, um die Verweise innerhalb des Hinweises für diese Aufgabe eindeutig auszuwählen; vererbte Hinweise kann er nicht referenzieren. Das System rät keine Verknüpfung aus der Domain, dem Zeitstempel oder dem Browserverlauf. Eine fehlgeschlagene Einreichung erzeugt keine teilweise gebildete Schwachstelle und löst den Bericht nicht vorzeitig aus.
+Bei eingeschalteter automatischer Verknüpfung können `add_hint` / `add_task_hint` `traffic_refs` an einem einzelnen Hinweis oder an jedem Element eines Batches `hints` speichern. Wenn der Planner stellvertretend berichtet, kann er `evidence_hint_id` übergeben, um die Verweise innerhalb des Hinweises für diese Aufgabe eindeutig auszuwählen; vererbte Hinweise kann er nicht referenzieren. Das System rät keine Verknüpfung aus der Domain, dem Zeitstempel oder dem Browserverlauf. Eine fehlgeschlagene Einreichung erzeugt keine teilweise gebildete Schwachstelle und löst den Bericht nicht vorzeitig aus.
 
 Fehlt einer vorhandenen Schwachstelle eine Verknüpfung, können Sie sie mit `bind_finding_traffic(finding_id, traffic_refs)` ergänzen, ohne sie erneut zu registrieren. `list_findings` / `list_task_findings` / `node_detail` / `get_task_node_detail` geben ausdrückliche `finding_id` und `finding_node_id` zurück, und das alte `id` behält seine Bedeutung als Explorationsknoten.
 
@@ -52,7 +52,7 @@ Der Basispfad ist `/api/exploration/findings/{finding_id}/traffic` und verwendet
 Anfrage und Rückgabe je Methode und relativem Pfad lauten wie folgt:
 
 - `GET`: gibt die geordnete Zusammenfassung, die Nachweisversion und die vom Bericht übernommene Version zurück.
-- `POST`: fügt `{"traffic_refs":[...]}` in einem einzelnen Stapel hinzu.
+- `POST`: fügt `{"traffic_refs":[...]}` in einem einzelnen Batch hinzu.
 - `PATCH /{binding_id}`: bearbeitet mit `{"version":1,"role":"proof","note":"description"}`.
 - `DELETE /{binding_id}`: löscht mit `{"version":1}`.
 - `PUT /order`: ordnet neu mit `{"version":1,"binding_ids":["2","1"]}`; die Liste muss vollständig sein.
