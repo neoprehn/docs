@@ -298,3 +298,10 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: Budget je Lauf; ob `grenz`-Chunks nachgezogen werden; welche Ontologie-Vorschläge übernommen werden (hier vor allem SAP-Prüfleitfaden: Berechtigungsobjekte, Konfigurationsparameter, Kontrollziele/Prüfschritte; CISSP: Authentifizierungsverfahren, Sicherheitsmodelle).
 - Was automatisch laufen kann: Sicherung, Kostenvorschau, der gesamte Batch-Lauf mit Fortsetzung, Protokoll, Rücknahme je Lauf.
 - Offen: Ontologie-Entscheidung; `grenz` nachziehen; die 271 `needs_human` sichten (`--retry-human`); Lesen über `SAME_AS`; Zusammenführung über die ganze Extraktion (bisher nur an 9 Paaren geübt).
+
+## [26.12.2026] Schritt 1.10 – Erfahrungen ausgewertet, Vorlagen und Runbook (Abnahme offen)
+
+- Was getan: Alle Einträge zu „selbst entscheiden“, „automatisch“, „finale Parameter“ und „Probleme“ in `docs/auswertung-erfahrungen.md` zusammengeführt (Eingabemasken, Steuerknöpfe, Standardwerte, wiederkehrende Probleme, Lücken). `topics/_vorlage.yaml` und neu `ontology/_vorlage.yaml` ausgefüllt, das Runbook auf den Stand des Massenlaufs gebracht (Vorlagen, Batch, Zusammenführung, Kosten).
+- Was funktioniert hat: Ein Test (`tests/test_vorlagen.py`) stellt sicher, dass beide Vorlagen laden und mindestens alle Felder des Musters IAM enthalten; neue Felder im Muster fallen so auf.
+- Befund: Die Entscheidungen konzentrieren sich auf Abgrenzung des Themas und Ontologie, alle übrigen sind Zahlen, Ordner und Schlüssel. Jeder Schritt hat Kostenvorschau und ist fortsetzbar, Rücknahme gibt es für Extraktion und Zusammenführung, nicht für den Scout.
+- Offen: Probelauf mit einem echten zweiten Thema (erst dann ist „Prozess stabil“ bewiesen); Scout-Schwellen je Thema statt je Rechner; Cache-Trefferquote im `Run`-Knoten speichern; Lesen über `SAME_AS`.

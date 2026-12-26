@@ -1,7 +1,7 @@
 # Runbook – Weiterer Rechner und neues Thema
 
-**Stand:** 25.12.2026  
-**Bezug:** [Ergänzung 02 – Mehrere Rechner](ergaenzung-02-mehrere-rechner.md) (Begründung der Optionen), [Ergänzung 01 – Nachnutzung](ergaenzung-01-nachnutzung-themen-ui.md), [Erfahrungsprotokoll](erfahrungen.md).  
+**Stand:** 26.12.2026 (Schritt 1.10: Vorlagen und Auswertung)  
+**Bezug:** [Auswertung der Erfahrungen](auswertung-erfahrungen.md) (Entscheidungen, Standardwerte, Fallstricke), [Ergänzung 02 – Mehrere Rechner](ergaenzung-02-mehrere-rechner.md) (Begründung der Optionen), [Ergänzung 01 – Nachnutzung](ergaenzung-01-nachnutzung-themen-ui.md), [Erfahrungsprotokoll](erfahrungen.md).  
 **Zweck:** Schritt-für-Schritt-Anleitung für zwei Fälle, die im Betrieb vorkommen. Das Runbook ersetzt die Konzeptkapitel nicht, es sagt nur, was in welcher Reihenfolge zu tun ist.  
 
 ## 1. Zwei Fälle
@@ -62,12 +62,12 @@ Die Schritte entsprechen Phase 1 des Konzepts. Je Schritt steht, wer entscheidet
 | 1 | Rahmen klären | Welche Ordner, welche Sprache, welches Budget; Datenschutz und Urheberrecht (Abschnitt 6) | – | – |
 | 2 | Einlesen | Welche Unterordner (`library.include`) | Text, Seiten, Abschnittsgliederung, Chunks, OCR bei Scans | `kg ingest --dry-run`, dann `kg ingest` |
 | 3 | Einbetten | – | Vektor je Chunk mit `bge-m3` (lokal, kostenlos, fortsetzbar) | `kg embed` |
-| 4 | Thema anlegen | Unterthemen als Suchanfragen, Abgrenzung mit Gegenbeispielen, Beispielabschnitte | – | `topics/<id>.yaml` |
-| 5 | Ontologie-Modul | Typen und Beziehungen des Fachgebiets (Freigabe durch die Fachperson) | Vorschläge aus Kompetenzfragen und Probeextraktion | `ontology/<id>.yaml` |
+| 4 | Thema anlegen | Unterthemen als Suchanfragen, Abgrenzung mit Gegenbeispielen, Beispielabschnitte | – | `topics/_vorlage.yaml` nach `topics/<id>.yaml` kopieren |
+| 5 | Ontologie-Modul | Typen und Beziehungen des Fachgebiets (Freigabe durch die Fachperson) | Vorschläge aus Kompetenzfragen und Probeextraktion | `ontology/_vorlage.yaml` nach `ontology/<id>.yaml` kopieren |
 | 6 | Scout kalibrieren | Stichproben beurteilen (mindestens 30 je Runde), Prompt nachschärfen | Ähnlichkeit, trainierter Vorfilter, Beurteilung der Grauzone | `kg scout --topic <id> --calibrate`, `--label 1500`, `--train`, `--dry-run`, dann ohne |
 | 7 | Probeextraktion | Zwei Kapitel sichten; Ontologie-Vorschläge entscheiden | Extraktion, Regelprüfung, Prüfer, Sichtungsblatt | `kg extract --topic <id> --section "<Kapitel>" --review-all` |
-| 8 | Entitäten zusammenführen | Kandidatenliste ankreuzen | Kandidaten (Namen, Ähnlichkeit) | `kg resolve --topic <id>` |
-| 9 | Massenlauf | Freigabe der Kosten nach `--dry-run` | Extraktion mit 20 % Prüfstichprobe, fortsetzbar | `kg extract --topic <id> --dry-run`, dann ohne |
+| 8 | Entitäten zusammenführen | Unsichere Paare entscheiden (Voreinstellung: getrennt lassen) | Kandidaten, Modellurteil, `SAME_AS` mit Rücknahme | `kg resolve`, `kg resolve-judge`, `kg resolve-apply --dry-run`, dann ohne (je `--topic <id>`) |
+| 9 | Massenlauf | Budget je Lauf; ob `grenz` mit dazukommt; Freigabe der Kosten nach `--dry-run` | Extraktion mit 20 % Prüfstichprobe im Batch, fortsetzbar | `kg backup`, `kg extract --topic <id> --batch --dry-run`, kleine Probe mit `--limit 600`, dann ohne `--limit` |
 | 10 | Nutzen | – | Suche, MCP-Server (nur lesend) | `kg search`, `.mcp.json` |
 
 ### Zu den Schritten
@@ -82,7 +82,7 @@ Die Schritte entsprechen Phase 1 des Konzepts. Je Schritt steht, wer entscheidet
 
 **7 Probeextraktion.** Ein Kapitel, das für das Thema typisch ist, danach ein zweites mit anderem Charakter. Das Sichtungsblatt zeigt je Chunk Text, Aussagen und Urteil des Prüfers. Im IAM-Pilot fehlte nach dem ersten Kapitel der Typ `ProcessStep`; erst die Ontologie v0.2 brachte 21 statt 4 von 24 Chunks durch die Prüfung. Das erste Kapitel ist darum ein Test der Ontologie, nicht der Modelle. Mit `kg extract --undo <run_id>` lässt sich jeder Lauf zurücknehmen.
 
-**9 Massenlauf.** Vorher `--dry-run`. Für das IAM-Thema liegt die Hochrechnung bei 280 bis 400 USD für rund 11.600 Chunks (Extraktor Sonnet, Prüfer eines anderen Anbieters bei 20 % der Chunks, ohne Batch-Rabatt).
+**9 Massenlauf.** Vorher `kg backup` und `--dry-run`, dann eine Probe mit `--limit 600` im Batch und die Zahlen ansehen (Anteil `needs_human`, Prüfquote, Kosten je Chunk). Im IAM-Pilot (11.606 Chunks, Extraktor Sonnet, Prüfer gpt-5.5 bei 20 % der Chunks, Batch mit Cache) kostete der Lauf 139 USD, rund 0,012 USD je Chunk, und dauerte etwa viereinhalb Stunden. `budget.max_eur_per_run` ist der Abbruch je Lauf (Einheit USD) und muss dafür angehoben werden; `batch.group_size` bestimmt, wie oft geschrieben wird. Den Lauf losgelöst vom Terminal starten; ein Abbruch verliert nur die laufende Gruppe, derselbe Befehl setzt fort. `grenz`-Chunks nimmt `kg extract --promote-borderline` nachträglich auf (nur nach Entscheidung der Fachperson). Die Ontologie-Vorschläge des Extraktors stehen im Protokoll und sind vor einem Folgelauf zu entscheiden.
 
 ## 5. Was beim Themenwechsel am Kern anzupassen ist
 
