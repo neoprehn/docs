@@ -305,3 +305,11 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was funktioniert hat: Ein Test (`tests/test_vorlagen.py`) stellt sicher, dass beide Vorlagen laden und mindestens alle Felder des Musters IAM enthalten; neue Felder im Muster fallen so auf.
 - Befund: Die Entscheidungen konzentrieren sich auf Abgrenzung des Themas und Ontologie, alle übrigen sind Zahlen, Ordner und Schlüssel. Jeder Schritt hat Kostenvorschau und ist fortsetzbar, Rücknahme gibt es für Extraktion und Zusammenführung, nicht für den Scout.
 - Offen: Probelauf mit einem echten zweiten Thema (erst dann ist „Prozess stabil“ bewiesen); Scout-Schwellen je Thema statt je Rechner; Cache-Trefferquote im `Run`-Knoten speichern; Lesen über `SAME_AS`.
+
+## [26.12.2026] Zweites Thema Risikomanagement – Entwurf und Kalibrierung (Schritt 1.10)
+
+- Was getan: Thema `risk` (ERM, IT-/Informations-/operationelles Risiko, FAIR, FAIR-CAM, TPRM) mit 20 Anfragen und Ontologie-Entwurf v0.1 (6 Typen, 8 Beziehungen, `extends: security`, Freigabe offen). Lokale Rechnung der Ähnlichkeit über alle 204.688 Chunks, Überlappung mit IAM, `kg scout --calibrate` (477 Chunks, 0,25 USD). Schwellen je Thema eingebaut (`scout:` in der Themendatei).
+- Ergebnis: Überlappung mit den IAM-Extraktionen nur 3 bis 6 % der Kandidaten, ein Überspringen schon extrahierter Chunks lohnt nicht. Geschätzt rund 10.900 `ja` und 21.300 `grenz`. Unter Score 0,54 kein `ja` in der Stichprobe; `similarity_out` für das Thema 0,54 statt 0,48, Vorfilterbereich 0,54 bis 0,64.
+- Probleme und Lösung: Eine Suchanfrage mit Doppelpunkt ohne Anführungszeichen las YAML als Eintrag und ließ das Embedding mit 400 scheitern; Anfragen mit „:“ in Anführungszeichen setzen. Die Schwellen aus IAM passten nicht (Grauzone 138.000 statt etwa 60.000 Chunks).
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: Schwellen nach der Kalibrierung; eine Stichprobe von 30 Chunks beurteilen (Datei `reports/scout-stichprobe-risk.md`).
+- Was automatisch laufen kann: Ähnlichkeitsverteilung, Überlappung, Kalibrierung, Stichprobe.

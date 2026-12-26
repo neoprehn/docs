@@ -76,7 +76,7 @@ Sie stehen in `config.yaml` und gelten als Voreinstellung für ein neues Thema. 
 - **Cache-Trefferquote nicht gespeichert.** Der `Run`-Knoten trägt Kosten, aber nicht die Token aus dem Cache.
 - **Lesen über `SAME_AS`** in Suche und MCP-Server fehlt noch; verknüpfte Entitäten erscheinen getrennt.
 - **`grenz`-Chunks** (im IAM-Pilot 10.053) sind eine offene Entscheidung; die Wiederfindung des Scouts liegt bei rund 74 %.
-- **Kalibrierung der Schwellen** (`scout.*`) steht je Rechner in `config.yaml`, nicht je Thema. Bei zwei Themen auf einem Rechner müssten sie je Thema in `topics/<id>.yaml` liegen.
+- **Schwellen je Thema (erledigt am 26.12.2026):** `scout:` in `topics/<id>.yaml` überschreibt `scout:` in `config.yaml` (Schwellen und Vorfilterbereich); Modelle, Preise und Budget bleiben je Rechner. Anlass: Bei Risikomanagement liegt die erste `ja`-Zone bei Score 0,54, bei IAM bei 0,48.
 - **Ontologie-Vorschläge** sind ein Textfeld im Protokoll; eine Oberfläche bräuchte eine Liste zum Annehmen oder Ablehnen.
 - **Skill:** Aus dem Runbook lässt sich ein Skill ableiten, der die Schritte nacheinander abfragt (die Entscheidungen aus Abschnitt 1 sind die Fragen).
 
