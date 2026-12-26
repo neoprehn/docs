@@ -272,7 +272,7 @@ Jeder Schritt endet erst, wenn das Abnahmekriterium erfüllt ist. **Status:** `[
 | [x] | 1.6b | Provider-Abstraktion `src/kg/llm/` und Auswahl des lokalen Scout-Modells | Alle Adapter mit Testaufruf; Vergleich von 2–3 Scout-Kandidaten an 50 gelabelten Chunks dokumentiert |
 | [x] | 1.7 | Thema IAM anlegen, Scout | IAM-Chunks markiert; Stichprobe von 30 Zuordnungen durch Mirko geprüft |
 | [x] | 1.8 | Extraktor und Prüfer, **Probelauf mit einem Kapitel** | Prüferquote und manuelle Sichtung zufriedenstellend; Ontologie ggf. auf v0.2 |
-| [ ] | 1.9 | Batch-Extraktion IAM | Alle IAM-WorkItems `done` oder `needs_human`; Kostenbericht |
+| [x] | 1.9 | Batch-Extraktion IAM | Alle IAM-WorkItems `done` oder `needs_human`; Kostenbericht (Stand 26.12.2026: 11.332 `done`, 271 `needs_human`, 3 ohne Ergebnis, 138,81 USD; `grenz` offen) |
 | [ ] | 1.10 | Erfahrungsprotokoll auswerten, Runbook „Neues Thema“ und Themenvorlage ableiten | Ein zweites Thema ließe sich allein mit Runbook und Vorlage starten; Meilenstein „Prozess stabil“ erreicht |
 
 ## 10a. Erfahrungsprotokoll

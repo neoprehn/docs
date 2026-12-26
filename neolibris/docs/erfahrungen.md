@@ -289,3 +289,12 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: Budget je Lauf, ob Grenzfälle mit in die Extraktion gehen, Wartezeit gegen Preis (Batch dauert Minuten bis Stunden).
 - Was automatisch laufen kann: Kostenvorschau, Batch-Einreichung, Warten, Schreiben je Gruppe, Rücknahme mit `--undo`.
 - Offen: Entscheidung zu `grenz` und `max_eur_per_run`; ein Absturz während eines Batches verliert nur die laufende Gruppe (die Batches laufen beim Anbieter weiter, die WorkItems bleiben `scouted`).
+
+## [26.12.2026] Schritt 1.9 abgenommen – Massenlauf IAM
+
+- Was getan: Graph gesichert (`kg backup`), Probe mit 600 Chunks im Batch, danach der Massenlauf über die restlichen 10.924 `ja`-Chunks (Gruppen zu 1.000, `budget.max_eur_per_run` 250). Laufzeit am 25.12.2026 rund 4,5 Stunden (46 Runden über beide Anbieter), losgelöst vom Terminal gestartet.
+- Ergebnis: Lauf 10.673 fertig, 248 `needs_human`, 3 Fehler; Aussagen in Ordnung 13.317 von 15.234 (87 %); 32.441 Entitäten, 11.077 Beziehungen; 131,58 USD. Mit Probe und Test im Graphen: 11.332 WorkItems `done`, 271 `needs_human`, 3 `scouted`; 34.215 Entitäten, 11.658 Beziehungen, 138,81 USD (0,012 USD je Chunk). Die Hochrechnung (148 USD mit Cache) war leicht zu hoch.
+- Probleme und Lösung: Drei Chunks (Werkzeug-Ausgaben und Hashes aus einem Hacking-Buch) liefern auch beim zweiten Versuch „Keine Tool-Antwort“; sie bleiben `scouted` und sind eine bekannte Ausnahme, kein Hindernis. Der Cache im Batch ist nur 5 Minuten gültig; dafür gibt es jetzt `llm.cache_ttl` (`"1h"`), im Massenlauf selbst noch nicht wirksam, weil der Prozess nicht neu gestartet wurde. Die Trefferquote wird im `Run`-Knoten nicht gespeichert, sie ließ sich im Massenlauf nicht messen.
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: Budget je Lauf; ob `grenz`-Chunks nachgezogen werden; welche Ontologie-Vorschläge übernommen werden (hier vor allem SAP-Prüfleitfaden: Berechtigungsobjekte, Konfigurationsparameter, Kontrollziele/Prüfschritte; CISSP: Authentifizierungsverfahren, Sicherheitsmodelle).
+- Was automatisch laufen kann: Sicherung, Kostenvorschau, der gesamte Batch-Lauf mit Fortsetzung, Protokoll, Rücknahme je Lauf.
+- Offen: Ontologie-Entscheidung; `grenz` nachziehen; die 271 `needs_human` sichten (`--retry-human`); Lesen über `SAME_AS`; Zusammenführung über die ganze Extraktion (bisher nur an 9 Paaren geübt).
