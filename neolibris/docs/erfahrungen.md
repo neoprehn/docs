@@ -340,3 +340,11 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: Welche neuen Typen nach der ersten Massenstufe nachgezogen werden, und ob Altdaten nach einer Schärfung neu extrahiert werden (hier nicht: bei rund 10 % falsch und 20 % teilweise trägt der Aufwand den Gewinn nicht).
 - Was automatisch laufen kann: Stichprobenliste für die Sichtung (`LEADS_TO` und `Vulnerability`, Zufall mit festem Startwert, höchstens zwei je Dokument), Proben, Nachpflege von Werten.
 - Lehre: `grenz`-Chunks sind schwächer als `ja`-Chunks (11 % statt 2,4 % `needs_human`), Proben an ihnen sind mit früheren Proben nicht vergleichbar. Hinweise in Definitionen steuern den Extraktor nur begrenzt (`PART_OF` zwischen Klauseln); Werte mit Liste im Prompt dagegen zuverlässig.
+
+## [27.12.2026] Nachlauf `needs_human` Risikomanagement (Schritt 1.10)
+
+- Was getan: `kg extract --topic risk --retry-human --batch` über 341 Chunks (5 Dubletten übersprungen): 241 jetzt `done`, 100 weiter `needs_human` (29 %), 76 % der geprüften Aussagen in Ordnung, 13,56 USD. Stand Risikomanagement danach: 13.687 `done`, 1.245 Dubletten, 100 `needs_human`. Die 100 bleiben offen (Entscheidung Mirko), sie sind 0,7 % der Chunks.
+- Probleme und Lösung: Die Kostenvorschau schätzte 5,4 USD, tatsächlich 13,56 USD. Ursache: `--retry-human` lässt alle Chunks voll prüfen und extrahiert einen Teil beim zweiten Versuch erneut; beides kennt die Schätzung nicht. Schätzung für `--retry-human` künftig mit dem Faktor 2,5 lesen oder die Schätzung anpassen (offen).
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: ob `needs_human`-Chunks nachgezogen werden (hier rund 70 % Erfolg bei rund 0,04 USD je Chunk) und wo man die Reste lässt.
+- Was automatisch laufen kann: der Nachlauf mit Batch, solange die Obergrenze je Lauf gesetzt ist.
+- Lehre: Chunks, die einmal durchgefallen sind, brauchen etwa das Dreifache der Kosten eines normalen Chunks (0,04 gegen 0,012 USD) und ergeben seltener saubere Aussagen. Einmal nachlaufen genügt.
