@@ -51,5 +51,5 @@ Aufruf von Hand: `.venv\Scripts\python.exe -m kg.cli query define_term -p term="
 ## 4. Stabile IDs und Grenzen
 
 - Jede Entität hat eine dauerhafte `entity_id` (aus Typ und normalisiertem Namen); Folgeprojekte verweisen auf sie, nicht auf den Namen. Bei Zusammenführungen steht `SAME_AS` (nichts wird gelöscht), die Abfrage `define_term` nennt verknüpfte IDs in `same_as`.
-- Dieselbe Sache kann unter mehreren Entitäten stehen (zum Beispiel „Segregation of Duties“ als Principle, Concept und Control). `SAME_AS` verbindet bisher nur wenige Paare; bei Abfragen mehrere Treffer erwarten.
+- Dieselbe Sache kann unter mehreren Entitäten stehen (zum Beispiel „Segregation of Duties“ als Principle, Concept und Control). Alle benannten Abfragen folgen `SAME_AS` (Parameter `follow_same_as`, Vorgabe `true`, bis zu drei Schritte): Wer nach einer Entität fragt, bekommt auch die Belege und Beziehungen der verknüpften Entitäten; `define_term` nennt die Gruppe in `group_id`. `SAME_AS` verbindet bisher nur 9 Paare (IAM, gleicher Typ), die Mehrfachtreffer bleiben also zahlreich; bei Abfragen mehrere Treffer erwarten.
 - `needs_human`-Chunks und `grenz`-Chunks sind nicht im Graphen oder nur teilweise (siehe CLAUDE.md, Stand). Fehlende Antworten heißen nicht, dass die Literatur nichts dazu sagt.

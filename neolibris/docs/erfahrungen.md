@@ -366,3 +366,12 @@ Chronologisch, Struktur gemäß KONZEPT.md Kap. 10a.
 - Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: ob Folgeprojekte immer mit dem Graphen laufen (hier ja, deshalb kein Export), welche Fragen als benannte Abfragen stabil sein sollen.
 - Was automatisch laufen kann: alle Abfragen, ihr Test und das Verzeichnis (`kg query`), Neue Themen brauchen keine eigenen Abfragen, sie nutzen den Parameter `topic`.
 - Lehre: Eine kleine lesende Schnittstelle mit festen Namen und Belegfeldern ist für Folgeprojekte wichtiger als ein Export; der Server und die `CLAUDE.md`-Vorlage reichen, damit ein leeres Projekt belegte Antworten bekommt.
+
+## [28.12.2026] Lesen über `SAME_AS` (Nachtrag zu Schritt 1.9 und 1.11)
+
+- Was getan: Alle benannten Abfragen folgen `SAME_AS` bis drei Schritte (Parameter `follow_same_as`, Vorgabe `true`): Die gefundene Entität wird um ihre verknüpften Entitäten erweitert, bevor Beziehungen und Belege gelesen werden. `define_term` liefert `group_id` (kleinste `entity_id` der Gruppe), `sources_of_entity` zeigt zusätzlich, zu welcher Entität ein Beleg gehört. Test mit einem echten Paar aus dem Graphen. Die Suche `search_chunks` arbeitet auf Chunks und braucht `SAME_AS` nicht.
+- Was funktioniert hat: Die Erweiterung steht immer vor dem Lesen der Beziehungen; so bleiben alle Abfragen zeilenweise unverändert und liefern Quelle und Seite je Beziehung.
+- Probleme und Lösung: Die Wirkung ist klein, weil `SAME_AS` nur 9 Paare enthält (alle IAM, gleicher Typ, Schritt 1.9 am Pilotumfang). Die Kandidatensuche `kg resolve` vergleicht alle Entitäten paarweise in Python und ist für 16.000 bis 23.000 Entitäten je Thema zu langsam (der Trockenlauf brach nach über fünf Minuten ab, die Ähnlichkeitsmatrix würde rund 2 GB belegen). Derselbe Begriff steht zudem oft mit verschiedenen Typen (Principle, Concept, Control) und in beiden Themen; die Zusammenführung innerhalb eines Typs deckt das nicht ab.
+- Was ein Nutzer bei einem neuen Thema selbst entscheiden muss: ob verschiedene Typen mit gleichem Namen dieselbe Sache sind (nein, wenn es sich um Kontrolle und Risiko handelt) und ob Themen untereinander zusammengeführt werden.
+- Was automatisch laufen kann: Kandidaten über gleichen Namen oder Alias (exakter Schlüssel, ohne Paarvergleich) und das Modellurteil; die Rücknahme mit `--undo` bleibt.
+- Lehre: Zusammenführung im großen Maßstab braucht eine Kandidatensuche über Schlüssel (normalisierter Name oder Alias) statt des Paarvergleichs aller Entitäten.
