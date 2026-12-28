@@ -274,6 +274,7 @@ Jeder Schritt endet erst, wenn das Abnahmekriterium erfüllt ist. **Status:** `[
 | [x] | 1.8 | Extraktor und Prüfer, **Probelauf mit einem Kapitel** | Prüferquote und manuelle Sichtung zufriedenstellend; Ontologie ggf. auf v0.2 |
 | [x] | 1.9 | Batch-Extraktion IAM | Alle IAM-WorkItems `done` oder `needs_human`; Kostenbericht (Stand 26.12.2026: 11.332 `done`, 271 `needs_human`, 3 ohne Ergebnis, 138,81 USD; `grenz` offen) |
 | [x] | 1.10 | Erfahrungsprotokoll auswerten, Runbook „Neues Thema“ und Themenvorlage ableiten | Ein zweites Thema ließe sich allein mit Runbook und Vorlage starten; Meilenstein „Prozess stabil“ erreicht |
+| [x] | 1.11 | Nachnutzbarkeit herstellen: benannte Abfragen `queries/` (themenneutral), MCP-Werkzeuge `list_named_queries`/`named_query`, `kg query`, Vorlage `.mcp.json` und `CLAUDE.md` für Folgeprojekte ([docs/folgeprojekt.md](folgeprojekt.md)); Export entfällt (Folgeprojekte laufen immer mit dem Graphen, Entscheidung Mirko 27.12.2026) | Aus einem leeren Testordner beantwortet Claude Code über den MCP eine Frage mit Quelle und Seite (27.12.2026 mit IAM- und FAIR-Frage bestanden); abgenommen von Mirko am 28.12.2026 |
 
 ## 10a. Erfahrungsprotokoll
 

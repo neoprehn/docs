@@ -16,6 +16,7 @@ ergaenzung-02-mehrere-rechner
 :caption: Betrieb
 
 runbook-weiterer-rechner-und-thema
+folgeprojekt
 auswertung-erfahrungen
 hardware
 graph-builder

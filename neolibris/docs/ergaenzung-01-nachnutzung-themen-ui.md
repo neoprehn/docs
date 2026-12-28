@@ -37,6 +37,8 @@
 
 - Kap. 9 („Entscheidungen als Knoten“): Projektentscheidungen werden **nicht** in Neolibris geschrieben, sondern im Folgeprojekt dokumentiert. In Neolibris bleiben nur Kuratierungsentscheidungen zur Literatur und Ontologie.
 
+**Entscheidung 27.12.2026 (Mirko):** Folgeprojekte laufen immer mit dem Graphen, deshalb entfällt der Wissenspaket-Export (`kg export`). Die benannten Abfragen liegen flach unter `queries/` mit dem Parameter `topic` statt in `queries/<thema>/`. Umsetzung und Anleitung: [folgeprojekt.md](folgeprojekt.md).
+
 ### 5. Neuer Umsetzungsschritt für Phase 1
 
 | Schritt | Inhalt | Abnahmekriterium |
